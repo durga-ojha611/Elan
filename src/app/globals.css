@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Palette */
+  --color-background: #ffffff;
+  --color-surface:    #ffffff;
+  --color-accent:     #38140f;
+  --color-foreground: #38140f;
+  --color-border:     rgba(56, 20, 15, 0.15);
+  --color-primary:    #871403;
+  --color-primary-foreground: #ffffff;
+
+  /* Fonts */
+  --font-sans:  var(--font-inter);
+  --font-serif: var(--font-cinzel);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans), sans-serif;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif), serif;
+    color: var(--color-foreground);
+  }
+
+  /* Global rounded buttons and inputs for smooth look */
+  button, 
+  .btn, 
+  [role="button"], 
+  input[type="button"], 
+  input[type="submit"], 
+  input[type="text"], 
+  input[type="email"], 
+  input[type="password"], 
+  input[type="search"],
+  a[class*="bg-primary"],
+  a[class*="border-"],
+  a[class*="px-"] {
+    border-radius: 8px !important;
+  }
+
+  /* Cards and product listings */
+  .card, 
+  [class*="bg-surface"], 
+  [class*="aspect-"], 
+  [class*="aspect-[3/4]"], 
+  [class*="aspect-square"],
+  [class*="group flex flex-col"] {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+
+  /* Make sure nested elements/images inside rounded cards respect the border-radius */
+  [class*="bg-surface"] img, 
+  [class*="aspect-"] img, 
+  [class*="aspect-"] div,
+  a img,
+  a div {
+    border-radius: inherit !important;
+  }
 }
