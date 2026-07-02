@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   // Check if the user is trying to access an admin route
   if (request.nextUrl.pathname.startsWith('/admin')) {
     
@@ -17,11 +17,11 @@ export function middleware(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
     
-    // If they have a token, we let them through the edge middleware.
+    // If they have a token, we let them through the proxy.
     // Note: A true role-based check (`role === 'admin'`) needs to happen either:
     // 1. By decoding the JWT at the edge (if access token is in a cookie)
     // 2. Or inside the Admin Layout (Server Component) by making a quick fetch to `/api/auth/me`.
-    // For now, this Edge middleware provides the first layer of defense.
+    // For now, this proxy provides the first layer of defense.
   }
 
   return NextResponse.next();
